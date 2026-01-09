@@ -1,0 +1,16 @@
+[
+    {
+        "timestamp": "2026-01-09T04:23:47.731Z",
+        "material": "Brick",
+        "conductivity": 0.05,
+        "insulationThickness": 100,
+        "averageTemp": 2.7140636038206414
+    },
+    {
+        "timestamp": "2026-01-09T04:29:52.351Z",
+        "material": "Aerogel (Ultra-Insulator)",
+        "conductivity": 0.01,
+        "insulationThickness": 60,
+        "averageTemp": 2.4817823337584892
+    }
+]

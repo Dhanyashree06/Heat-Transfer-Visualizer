@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Heat Transfer Visualizer | Interactive Simulation</title>
+    <meta name="description"
+        content="A real-time interactive heat transfer simulation. Visualize thermal conductivity in different materials like Wood, Brick, and Metal.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Link CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>🔥 Heat Transfer Visualizer</h1>
+        <p>Simulating heat transfer through different materials</p>
+    </header>
+
+    <!-- Controls Section -->
+    <section class="controls">
+        <div class="control-group">
+            <label for="material">Material Type (Predefined):</label>
+            <select id="material">
+                <option value="0.01">Aerogel (Ultra-Insulator)</option>
+                <option value="0.03">Styrofoam</option>
+                <option value="0.06">Pine Wood</option>
+                <option value="0.10">Glass</option>
+                <option value="0.15">Red Brick</option>
+                <option value="0.20">Concrete</option>
+                <option value="0.30">Cast Iron</option>
+                <option value="0.40">Aluminium</option>
+                <option value="0.48">Copper (High Transfer)</option>
+            </select>
+        </div>
+
+        <div class="control-group custom-material">
+            <label>Manual Entry:</label>
+            <div style="display: flex; gap: 0.5rem;">
+                <input type="text" id="customMatName" placeholder="Name (e.g. Silver)" style="flex: 2;">
+                <input type="number" id="customMatCond" placeholder="0.01-0.5" step="0.01" min="0.01" max="0.5"
+                    style="flex: 1;">
+                <button id="addCustomBtn"
+                    style="padding: 0.5rem; background: var(--accent-color); color: #000;">Add</button>
+            </div>
+        </div>
+
+        <div class="control-group">
+            <label for="insulation">Insulation Thickness:</label>
+            <input type="range" id="insulation" min="1" max="10" value="5">
+            <span id="insulationValue">5</span>
+        </div>
+
+        <div class="control-group">
+            <label for="bgColor">Background Color:</label>
+            <input type="color" id="bgColor" value="#121212"
+                style="width: 50px; height: 40px; border: none; padding: 0; cursor: pointer;">
+        </div>
+
+        <div class="control-group">
+            <button id="resetBtn">Reset Simulation</button>
+            <button id="saveBtn" style="background: linear-gradient(45deg, #03dac6, #018786);">Save Result</button>
+            <button id="historyBtn" style="background: linear-gradient(45deg, #bb86fc, #3700b3);">View History</button>
+        </div>
+    </section>
+
+    <!-- Simulation Area -->
+    <section class="simulation">
+        <canvas id="heatCanvas" width="600" height="200"></canvas>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Simverse Hackathon 2025 | Software-Based Simulation Project</p>
+    </footer>
+
+    <!-- Link JavaScript -->
+    <script src="script.js"></script>
+</body>
+
+</html>
